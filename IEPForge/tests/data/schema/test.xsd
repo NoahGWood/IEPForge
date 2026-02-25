@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://example.org/test"
+    xmlns:t="http://example.org/test"
+    elementFormDefault="qualified">
+
+    <!-- Simple type -->
+    <xs:simpleType name="SSNType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{3}-\d{2}-\d{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Complex type -->
+    <xs:complexType name="PersonType">
+        <xs:sequence>
+            <!-- SOC 2.016 -->
+            <xs:element name="PersonSSNIdentification" type="t:SSNType"/>
+
+            <!-- Optional element -->
+            <xs:element name="Nickname" type="xs:string" minOccurs="0"/>
+
+            <!-- Repeated -->
+            <xs:element name="Alias" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Global element -->
+    <xs:element name="Person" type="t:PersonType"/>
+
+</xs:schema>

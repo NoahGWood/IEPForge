@@ -5,9 +5,9 @@ BUILD_DIR="${1:-build}"
 
 
 FILES=$(git ls-files \
-  'NTemplate/src/**/*.cpp' \
-  'NTemplate/include/**/*.h' \
-  'NTemplate/tests/**/*.cpp' \
+  'IEPForge/src/**/*.cpp' \
+  'IEPForge/include/**/*.h' \
+  'IEPForge/tests/**/*.cpp' \
 )
 
 clang-tidy-14 \

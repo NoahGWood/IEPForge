@@ -3,9 +3,9 @@ set -euo pipefail
 
 
 FILES=$(git ls-files \
-  'NTemplate/src/**/*.cpp' \
-  'NTemplate/include/**/*.h' \
-  'NTemplate/tests/**/*.cpp' \
+  'IEPForge/src/**/*.cpp' \
+  'IEPForge/include/**/*.h' \
+  'IEPForge/tests/**/*.cpp' \
 )
 
 if [ -z "$FILES" ]; then
